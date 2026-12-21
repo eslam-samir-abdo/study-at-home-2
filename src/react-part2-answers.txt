@@ -1,0 +1,25 @@
+إجابات Part 2
+
+1. الفرق بين الـ useEffect:
+- من غير array: بيشتغل بعد كل رسمة.
+- []: بيشتغل مرة واحدة بس بعد أول رسمة.
+- [id]: بيشتغل أول مرة، وبعدها كل مرة id يتغير.
+
+2. ليه الـ array فاضية مع fetch و setState:
+لأن setState بتعمل re-render، فالـ effect يرجع يشتغل تاني، ويعمل fetch و setState من جديد، ويفضل كده على طول (لوب لا نهائي). الـ [] بتخليه يشتغل مرة واحدة.
+
+3. loading:
+بتبدأ true قبل الجلب (useState(true))، وبتبقى false بعد ما الداتا ترجع أو يحصل خطأ.
+
+4. قيمة بتتغير ولازم تظهر على الشاشة:
+useState، لأن تغيير الـ ref مش بيعمل re-render فالشاشة مش هتتحدث.
+
+5. useMemo:
+للحساب التقيل اللي بيتكرر كل رسمة وهو معتمد على قيم معينة.
+مثال:
+const visible = useMemo(function () {
+  return products.filter(function (p) { return p.name.includes(search); });
+}, [products, search]);
+
+6. useToggle في كومبوننتين:
+لأ مش هيتفتح معاه. كل كومبوننت له state خاص بيه. لو عايزين يتشاركوا نفس الحالة: ارفعها للأب (Lifting State Up) أو استخدم Context.
